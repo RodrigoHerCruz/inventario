@@ -23,7 +23,7 @@ if (!validarCantidadProducto($cantidad)) {
 require_once __DIR__ . '/config/conexion.php';
 
 $sentencia = $conexion->prepare(
-    'INSERT INTO productos (nombre, cantidad)
+    'INSERT INTO `producto-rodrigo` (nombre, cantidad)
      VALUES (:nombre, :cantidad)'
 );
 

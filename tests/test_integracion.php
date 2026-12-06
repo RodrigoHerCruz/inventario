@@ -8,7 +8,7 @@ try {
     $nombre = 'Prueba';
     $cantidad = 5;
     $consulta = $conexion->prepare(
-        'INSERT INTO productos (nombre, cantidad)
+        'INSERT INTO `producto-rodrigo` (nombre, cantidad)
          VALUES (:nombre, :cantidad)'
     );
     $consulta->execute([
@@ -21,7 +21,7 @@ try {
     
     $consulta = $conexion->prepare(
     'SELECT nombre, cantidad
-     FROM productos
+     FROM `producto-rodrigo`
      WHERE id = :id'
     );
 

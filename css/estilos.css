@@ -1,6 +1,6 @@
 :root {
-    --azul-oscuro: #082b63;
-    --azul-principal: #1457a6;
+    --morado: #524bb9;
+    --morado-principal: #4d2292;
     --azul-claro: #eaf4ff;
     --turquesa: #13a8b5;
     --blanco: #ffffff;
@@ -21,7 +21,7 @@
 body {
     margin: 0;
     background: var(--gris-fondo);
-    color: var(--azul-oscuro);
+    color: var(--morado);
     font-family: Montserrat, Arial, sans-serif;
 }
 
@@ -29,8 +29,8 @@ body {
     padding: 36px 20px;
     background: linear-gradient(
         135deg,
-        var(--azul-oscuro),
-        var(--azul-principal),
+        var(--morado),
+        var(--morado-principal),
         var(--turquesa)
     );
     color: var(--blanco);
@@ -100,7 +100,7 @@ input {
 }
 
 input:focus {
-    border-color: var(--azul-principal);
+    border-color: var(--morado-principal);
     outline: 3px solid rgba(20, 87, 166, 0.15);
 }
 
@@ -109,7 +109,7 @@ button {
     padding: 13px;
     border: 0;
     border-radius: 8px;
-    background: var(--azul-principal);
+    background: var(--morado-principal);
     color: var(--blanco);
     font: inherit;
     font-weight: 700;
@@ -117,7 +117,7 @@ button {
 }
 
 button:hover {
-    background: var(--azul-oscuro);
+    background: var(--morado);
 }
 
 .mensaje {
@@ -154,7 +154,7 @@ td {
 }
 
 th {
-    background: var(--azul-oscuro);
+    background: var(--morado);
     color: var(--blanco);
 }
 
