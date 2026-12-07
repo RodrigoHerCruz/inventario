@@ -87,6 +87,8 @@ jobs:
           cp -r css publicar/
           mkdir -p publicar/config
           cp config/validaciones.php publicar/config/
+          mkdir -p publicar/inventario-logs
+          cp inventario-logs/.htaccess publicar/inventario-logs/
 
       - name: Subir archivos a InfinityFree
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
