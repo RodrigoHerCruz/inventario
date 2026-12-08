@@ -63,7 +63,7 @@ registrarEtapa($idSolicitud, 'validacion_correcta', $inicioSolicitud);
 require_once __DIR__ . '/config/conexion.php';
 
 $sentencia = $conexion->prepare(
-    'INSERT INTO `productos` (nombre, cantidad, precio)
+    'INSERT INTO `producto-rodrigo` (nombre, cantidad, precio)
      VALUES (:nombre, :cantidad, :precio)'
 );
 
