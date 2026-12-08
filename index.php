@@ -28,7 +28,7 @@ $estado = $_GET['estado'] ?? '';
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>INVENTARIO - RODRIGO</title>
+    <title>INVENTARIO - EQUIPO 5</title>
 
     <link rel="stylesheet" href="css/estilos.css">
 </head>
@@ -38,7 +38,7 @@ $estado = $_GET['estado'] ?? '';
         <div class="contenido-encabezado">
             <p class="etiqueta">GPDS</p>
 
-            <h1>INVENTARIO - RODRIGO</h1>
+            <h1>INVENTARIO - EQUIPO 5</h1>
 
             <p>
                 Registro y consulta de productos
@@ -175,19 +175,21 @@ $estado = $_GET['estado'] ?? '';
                         <?php foreach ($productos as $producto): ?>
                             <tr>
                                 <td>
-                                    <?php echo $producto['id']; ?>
+                                    <?php echo (int) $producto['id']; ?>
                                 </td>
 
                                 <td>
                                     <?php
                                     echo htmlspecialchars(
-                                        $producto['nombre']
+                                        $producto['nombre'],
+                                        ENT_QUOTES,
+                                        'UTF-8'
                                     );
                                     ?>
                                 </td>
 
                                 <td>
-                                    <?php echo $producto['cantidad']; ?>
+                                    <?php echo (int) $producto['cantidad']; ?>
                                 </td>
 
                                 <td>
@@ -208,7 +210,11 @@ $estado = $_GET['estado'] ?? '';
 
                                 <td>
                                     <?php
-                                    echo $producto['fecharegistro'];
+                                    echo htmlspecialchars(
+                                        $producto['fecharegistro'],
+                                        ENT_QUOTES,
+                                        'UTF-8'
+                                    );
                                     ?>
                                 </td>
                             </tr>

@@ -1,6 +1,7 @@
 <?php
 
-$servidor = getenv('DB_HOST') ?: 'localhost';
+$servidor = getenv('DB_HOST') ?: '127.0.0.1';
+$puerto = getenv('DB_PORT') ?: '3306';
 $baseDatos = getenv('DB_NAME') ?: 'inventariopruebas';
 $usuario = getenv('DB_USER') ?: 'root';
 
@@ -11,7 +12,7 @@ if ($contrasena === false) {
 }
 
 $conexion = new PDO(
-    "mysql:host=$servidor;dbname=$baseDatos;charset=utf8mb4",
+    "mysql:host=$servidor;port=$puerto;dbname=$baseDatos;charset=utf8mb4",
     $usuario,
     $contrasena,
     [
