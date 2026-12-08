@@ -72,6 +72,12 @@ $estado = $_GET['estado'] ?? '';
                 </div>
             <?php endif; ?>
 
+            <?php if ($estado === 'precio_invalido'): ?>
+                <div class="mensaje error">
+                    El precio debe ser un número no negativo, con hasta 2 decimales y un máximo de 99,999,999.99.
+                </div>
+            <?php endif; ?>
+
             <?php if ($estado === 'nombre_invalido'): ?>
                 <div class="mensaje error">
                     El nombre debe tener al menos 3 caracteres y no puede estar vacío.
@@ -119,7 +125,9 @@ $estado = $_GET['estado'] ?? '';
                         type="number"
                         id="precio"
                         name="precio"
-                        step="any"
+                        min="0"
+                        max="99999999.99"
+                        step="0.01"
                         placeholder="Ejemplo: 25.50"
                         required
                     >
