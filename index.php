@@ -50,18 +50,12 @@ $estado = $_GET['estado'] ?? '';
             <h2>Registrar producto</h2>
 
             <p class="descripcion">
-                Escriba el nombre del producto y su cantidad.
+                Escriba el nombre del producto y su cantidad. La fecha de registro se asigna automáticamente.
             </p>
 
             <?php if ($estado === 'guardado'): ?>
                 <div class="mensaje correcto">
                     Producto registrado correctamente.
-                </div>
-            <?php endif; ?>
-
-            <?php if ($estado === 'incompleto'): ?>
-                <div class="mensaje error">
-                    Debe completar todos los campos.
                 </div>
             <?php endif; ?>
 
@@ -88,7 +82,7 @@ $estado = $_GET['estado'] ?? '';
                         id="nombre"
                         name="nombre"
                         minlength="3"
-                        maxlength="100"
+                        maxlength="60"
                         placeholder="Ejemplo: Café"
                         required
                     >
@@ -152,7 +146,7 @@ $estado = $_GET['estado'] ?? '';
                         <?php foreach ($productos as $producto): ?>
                             <tr>
                                 <td>
-                                    <?php echo $producto['id']; ?>
+                                    <?php echo (int) $producto['id']; ?>
                                 </td>
 
                                 <td>
@@ -181,7 +175,11 @@ $estado = $_GET['estado'] ?? '';
 
                                 <td>
                                     <?php
-                                    echo $producto['fecharegistro'];
+                                    echo htmlspecialchars(
+                                        $producto['fecharegistro'],
+                                        ENT_QUOTES,
+                                        'UTF-8'
+                                    );
                                     ?>
                                 </td>
                             </tr>
