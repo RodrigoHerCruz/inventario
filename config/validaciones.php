@@ -22,3 +22,14 @@ function validarCantidadProducto($cantidad): bool
 
     return $cantidadEntera !== false && $cantidadEntera > 0;
 }
+
+function validarPrecioProducto($precio): bool
+{
+    if (!is_int($precio) && !is_float($precio) && !is_string($precio)) {
+        return false;
+    }
+
+    $precio = trim((string) $precio);
+
+    return preg_match('/\A\d{1,8}(?:\.\d{1,2})?\z/', $precio) === 1;
+}

@@ -36,6 +36,7 @@ registrarEtapa($idSolicitud, 'recepcion', $inicioSolicitud);
 
 $nombre = $_POST['nombre'] ?? '';
 $cantidad = $_POST['cantidad'] ?? '';
+$precio = $_POST['precio'] ?? '';
 
 if (!nombreVacio($nombre)) {
     escribirRegistroInventario("WARNING | solicitud=$idSolicitud | Registro rechazado: nombre inválido");
@@ -51,18 +52,26 @@ if (!validarCantidadProducto($cantidad)) {
     exit;
 }
 
+if (!validarPrecioProducto($precio)) {
+    escribirRegistroInventario("WARNING | solicitud=$idSolicitud | Registro rechazado: precio inválido");
+    registrarEtapa($idSolicitud, 'envio_redireccion', $inicioSolicitud);
+    header('Location: index.php?estado=precio_invalido');
+    exit;
+}
+
 registrarEtapa($idSolicitud, 'validacion_correcta', $inicioSolicitud);
 require_once __DIR__ . '/config/conexion.php';
 
 $sentencia = $conexion->prepare(
-    'INSERT INTO `producto-rodrigo` (nombre, cantidad)
-     VALUES (:nombre, :cantidad)'
+    'INSERT INTO `productos` (nombre, cantidad, precio)
+     VALUES (:nombre, :cantidad, :precio)'
 );
 
 registrarEtapa($idSolicitud, 'inicio_insercion', $inicioSolicitud);
 $sentencia->execute([
     'nombre' => trim($nombre),
-    'cantidad' => (int) $cantidad
+    'cantidad' => (int) $cantidad,
+    'precio' => number_format((float) $precio, 2, '.', '')
 ]);
 registrarEtapa($idSolicitud, 'fin_insercion', $inicioSolicitud);
 escribirRegistroInventario("INFO | solicitud=$idSolicitud | Producto registrado correctamente");

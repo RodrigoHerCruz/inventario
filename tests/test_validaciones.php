@@ -16,12 +16,22 @@ $casosCantidad = [
     ["-3", false],
 ];
 
+$casosPrecio = [
+    ['25.50', true],                 
+    ['', false],                    
+    ['abc', false],                 
+    ['-1.00', false],               
+    ['12.345', false],               
+    ['100000000.00', false],      
+];
+
 $pruebasAceptadas = 0;
 $pruebasRechazadas = 0;
 
 foreach ([
     'nombreVacio' => [$casosNombre, 'nombreVacio'],
-    'validarCantidadProducto' => [$casosCantidad, 'validarCantidadProducto']
+    'validarCantidadProducto' => [$casosCantidad, 'validarCantidadProducto'],
+    'validarPrecioProducto' => [$casosPrecio, 'validarPrecioProducto']
 ] as $nombreFuncion => [$casos, $funcion]) {
     foreach ($casos as [$entrada, $esperado]) {
         $obtenido = $funcion($entrada);
